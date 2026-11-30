@@ -98,9 +98,9 @@ modules:
       - type: extra-data
         filename: code.deb
         only-arches: [x86_64]
-        url: https://update.code.visualstudio.com/1.146.0/linux-deb-x64/stable
-        sha256: f83565f7f11a60b256807fe2216da8405f9728f193754959695242eecd148992
-        size: 291523322
+        url: https://update.code.visualstudio.com/1.148.0/linux-deb-x64/stable
+        sha256: da33c10565e17b83f93508a365222f31bba116ab5c9e7bef7f562783943fd513
+        size: 293756210
         x-checker-data:
           type: json
           url: https://api.github.com/repos/microsoft/vscode/releases/latest
@@ -112,9 +112,9 @@ modules:
       - type: extra-data
         filename: code.deb
         only-arches: [aarch64]
-        url: https://update.code.visualstudio.com/1.146.0/linux-deb-arm64/stable
-        sha256: ae7c714ee9c80bd98323e53cdf211d3c9249a83f34d78b8fd6cfbc143ba2424f
-        size: 262905366
+        url: https://update.code.visualstudio.com/1.148.0/linux-deb-arm64/stable
+        sha256: e5615144459c865cf5689ac1cd11ed5507532c64aace93ab8eb2c185a2565f18
+        size: 266013782
         x-checker-data:
           type: json
           url: https://api.github.com/repos/microsoft/vscode/releases/latest
