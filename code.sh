@@ -10,12 +10,15 @@ function msg() {
 }
 
 if [ ! -f ${FIRST_RUN} ]; then
-  for i in {0..9}; do
-      test -S $XDG_RUNTIME_DIR/discord-ipc-$i || ln -sf {app/com.discordapp.Discord,$XDG_RUNTIME_DIR}/discord-ipc-$i;
-  done
   WARNING_FILE="/app/share/vscode/flatpak-warning.txt"
   touch ${FIRST_RUN}
 fi
+
+# Discord Rich Presence: expose Discord's IPC sockets at the path extensions expect.
+for i in {0..9}; do
+  test -S "$XDG_RUNTIME_DIR/discord-ipc-$i" ||
+    ln -sf "app/com.discordapp.Discord/discord-ipc-$i" "$XDG_RUNTIME_DIR/discord-ipc-$i"
+done
 
 PYTHON_SITEDIR=$(python3 <<EOFPYTHON
 import os

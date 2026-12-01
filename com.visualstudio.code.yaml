@@ -18,6 +18,7 @@ finish-args:
   - --device=all
   - --allow=devel
   - --filesystem=host
+  - --filesystem=xdg-run/app/com.discordapp.Discord:create
   - --env=NPM_CONFIG_GLOBALCONFIG=/app/etc/npmrc
   - --env=LD_LIBRARY_PATH=/app/lib
   # required to fix cursor scaling on wayland
@@ -28,7 +29,6 @@ finish-args:
   - --talk-name=org.freedesktop.Flatpak
   - --talk-name=com.canonical.AppMenu.Registrar
   - --talk-name=com.canonical.AppMenu.Registrar.*
-  - --filesystem=xdg-run/app/com.discordapp.Discord:create
 add-extensions:
   com.visualstudio.code.tool:
     directory: tools
