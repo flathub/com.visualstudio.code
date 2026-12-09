@@ -24,6 +24,9 @@
     <content_attribute id="social-info">moderate</content_attribute>
   </content_rating>
   <releases>
+    <release version="1.150.0" date="2026-12-09">
+      <url type="details">https://code.visualstudio.com/updates/v1_150</url>
+    </release>
     <release version="1.149.1" date="2026-12-08">
       <url type="details">https://code.visualstudio.com/updates/v1_149</url>
     </release>
