@@ -70,7 +70,17 @@ if [ ! -e /etc/shells ] && [ -e /var/run/host/etc/shells ]; then
   ln -s /var/run/host/etc/shells /etc/shells
 fi
 
+# Temporary workaround for issue #683, until Electron 44+ lands upstream:
+# https://github.com/microsoft/vscode/issues/338363
+# To enable the workaround:
+# flatpak override --user --env=VSCODE_WAYLAND_DISABLE_FRACTIONAL_SCALE=1 com.visualstudio.code
+EXTRA_ARGS=()
+if [[ "${VSCODE_WAYLAND_DISABLE_FRACTIONAL_SCALE:-}" == "1" ]]; then
+  msg "Disabling WaylandFractionalScaleV1"
+  EXTRA_ARGS+=("--disable-features=WaylandFractionalScaleV1")
+fi
+
 exec env ELECTRON_RUN_AS_NODE=1 PATH="${PATH}:${XDG_DATA_HOME}/node_modules/bin" \
   /app/bin/zypak-wrapper.sh /app/extra/vscode/code /app/extra/vscode/resources/app/out/cli.js \
-  --extensions-dir=${XDG_DATA_HOME}/vscode/extensions \
-  "$@" ${WARNING_FILE}
+  --extensions-dir="${XDG_DATA_HOME}/vscode/extensions" \
+  "${EXTRA_ARGS[@]}" "$@" "${WARNING_FILE}"
