@@ -24,66 +24,125 @@
     <content_attribute id="social-info">moderate</content_attribute>
   </content_rating>
   <releases>
+    <release version="1.150.0" date="2026-12-09">
+      <url type="details">https://code.visualstudio.com/updates/v1_150</url>
+    </release>
+    <release version="1.149.1" date="2026-12-08">
+      <url type="details">https://code.visualstudio.com/updates/v1_149</url>
+    </release>
+    <release version="1.149.0" date="2026-12-02">
+      <url type="details">https://code.visualstudio.com/updates/v1_149</url>
+    </release>
     <release version="1.148.0" date="2026-11-25">
-      <description></description>
+      <url type="details">https://code.visualstudio.com/updates/v1_148</url>
     </release>
     <release version="1.146.0" date="2026-11-11">
-      <description/>
+      <url type="details">https://code.visualstudio.com/updates/v1_146</url>
     </release>
     <release version="1.145.3" date="2026-11-10">
-      <description/>
+      <url type="details">https://code.visualstudio.com/updates/v1_145</url>
     </release>
     <release version="1.139.1" date="2026-09-25">
-      <description/>
+      <url type="details">https://code.visualstudio.com/updates/v1_139</url>
     </release>
     <release version="1.138.0" date="2026-09-16">
-      <description/>
+      <url type="details">https://code.visualstudio.com/updates/v1_138</url>
     </release>
     <release version="1.137.0" date="2026-09-09">
-      <description/>
+      <url type="details">https://code.visualstudio.com/updates/v1_137</url>
     </release>
     <release version="1.130.0" date="2026-07-22">
-      <description/>
+      <url type="details">https://code.visualstudio.com/updates/v1_130</url>
     </release>
     <release version="1.129.1" date="2026-07-17">
-      <description/>
+      <url type="details">https://code.visualstudio.com/updates/v1_129</url>
     </release>
     <release version="1.129.0" date="2026-07-15">
-      <description/>
+      <url type="details">https://code.visualstudio.com/updates/v1_129</url>
     </release>
     <release version="1.128.0" date="2026-07-08">
-      <description/>
+      <url type="details">https://code.visualstudio.com/updates/v1_128</url>
     </release>
     <release version="1.127.0" date="2026-07-01">
-      <description/>
+      <url type="details">https://code.visualstudio.com/updates/v1_127</url>
     </release>
     <release version="1.126.0" date="2026-06-24">
-      <url>https://code.visualstudio.com/updates/</url>
+      <url type="details">https://code.visualstudio.com/updates/v1_126</url>
     </release>
-    <release version="1.125.0" date="2026-06-17"/>
-    <release version="1.124.2" date="2026-06-12"/>
-    <release version="1.124.0" date="2026-06-10"/>
-    <release version="1.123.0" date="2026-06-05"/>
-    <release version="1.122.1" date="2026-05-29"/>
-    <release version="1.122.0" date="2026-05-28"/>
-    <release version="1.121.0" date="2026-05-20"/>
-    <release version="1.120.0" date="2026-05-13"/>
-    <release version="1.119.0" date="2026-05-06"/>
-    <release version="1.118.1" date="2026-04-30"/>
-    <release version="1.116.0" date="2026-04-15"/>
-    <release version="1.115.0" date="2026-04-08"/>
-    <release version="1.113.0" date="2026-03-25"/>
-    <release version="1.112.0" date="2026-03-18"/>
-    <release version="1.110.1" date="2026-03-07"/>
-    <release version="1.109.5" date="2026-02-20"/>
-    <release version="1.109.2" date="2026-02-11"/>
-    <release version="1.109.0" date="2026-02-04"/>
-    <release version="1.108.2" date="2026-01-23"/>
-    <release version="1.108.1" date="2026-01-16"/>
-    <release version="1.107.1" date="2025-12-17"/>
-    <release version="1.107.0" date="2025-12-10"/>
-    <release version="1.106.3" date="2025-11-26"/>
-    <release version="1.106.0" date="2025-11-12"/>
-    <release version="1.105.1" date="2025-10-15"/>
+    <release version="1.125.0" date="2026-06-17">
+      <url type="details">https://code.visualstudio.com/updates/v1_125</url>
+    </release>
+    <release version="1.124.2" date="2026-06-12">
+      <url type="details">https://code.visualstudio.com/updates/v1_124</url>
+    </release>
+    <release version="1.124.0" date="2026-06-10">
+      <url type="details">https://code.visualstudio.com/updates/v1_124</url>
+    </release>
+    <release version="1.123.0" date="2026-06-05">
+      <url type="details">https://code.visualstudio.com/updates/v1_123</url>
+    </release>
+    <release version="1.122.1" date="2026-05-29">
+      <url type="details">https://code.visualstudio.com/updates/v1_122</url>
+    </release>
+    <release version="1.122.0" date="2026-05-28">
+      <url type="details">https://code.visualstudio.com/updates/v1_122</url>
+    </release>
+    <release version="1.121.0" date="2026-05-20">
+      <url type="details">https://code.visualstudio.com/updates/v1_121</url>
+    </release>
+    <release version="1.120.0" date="2026-05-13">
+      <url type="details">https://code.visualstudio.com/updates/v1_120</url>
+    </release>
+    <release version="1.119.0" date="2026-05-06">
+      <url type="details">https://code.visualstudio.com/updates/v1_119</url>
+    </release>
+    <release version="1.118.1" date="2026-04-30">
+      <url type="details">https://code.visualstudio.com/updates/v1_118</url>
+    </release>
+    <release version="1.116.0" date="2026-04-15">
+      <url type="details">https://code.visualstudio.com/updates/v1_116</url>
+    </release>
+    <release version="1.115.0" date="2026-04-08">
+      <url type="details">https://code.visualstudio.com/updates/v1_115</url>
+    </release>
+    <release version="1.113.0" date="2026-03-25">
+      <url type="details">https://code.visualstudio.com/updates/v1_113</url>
+    </release>
+    <release version="1.112.0" date="2026-03-18">
+      <url type="details">https://code.visualstudio.com/updates/v1_112</url>
+    </release>
+    <release version="1.110.1" date="2026-03-07">
+      <url type="details">https://code.visualstudio.com/updates/v1_110</url>
+    </release>
+    <release version="1.109.5" date="2026-02-20">
+      <url type="details">https://code.visualstudio.com/updates/v1_109</url>
+    </release>
+    <release version="1.109.2" date="2026-02-11">
+      <url type="details">https://code.visualstudio.com/updates/v1_109</url>
+    </release>
+    <release version="1.109.0" date="2026-02-04">
+      <url type="details">https://code.visualstudio.com/updates/v1_109</url>
+    </release>
+    <release version="1.108.2" date="2026-01-23">
+      <url type="details">https://code.visualstudio.com/updates/v1_108</url>
+    </release>
+    <release version="1.108.1" date="2026-01-16">
+      <url type="details">https://code.visualstudio.com/updates/v1_108</url>
+    </release>
+    <release version="1.107.1" date="2025-12-17">
+      <url type="details">https://code.visualstudio.com/updates/v1_107</url>
+    </release>
+    <release version="1.107.0" date="2025-12-10">
+      <url type="details">https://code.visualstudio.com/updates/v1_107</url>
+    </release>
+    <release version="1.106.3" date="2025-11-26">
+      <url type="details">https://code.visualstudio.com/updates/v1_106</url>
+    </release>
+    <release version="1.106.0" date="2025-11-12">
+      <url type="details">https://code.visualstudio.com/updates/v1_106</url>
+    </release>
+    <release version="1.105.1" date="2025-10-15">
+      <url type="details">https://code.visualstudio.com/updates/v1_105</url>
+    </release>
   </releases>
 </component>

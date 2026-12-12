@@ -18,6 +18,7 @@ finish-args:
   - --device=all
   - --allow=devel
   - --filesystem=host
+  - --filesystem=xdg-run/app/com.discordapp.Discord:create
   - --env=NPM_CONFIG_GLOBALCONFIG=/app/etc/npmrc
   - --env=LD_LIBRARY_PATH=/app/lib
   # required to fix cursor scaling on wayland
@@ -98,23 +99,28 @@ modules:
       - type: extra-data
         filename: code.deb
         only-arches: [x86_64]
-        url: https://update.code.visualstudio.com/1.148.0/linux-deb-x64/stable
-        sha256: da33c10565e17b83f93508a365222f31bba116ab5c9e7bef7f562783943fd513
-        size: 293756210
+        url: https://update.code.visualstudio.com/1.150.0/linux-deb-x64/stable
+        sha256: 62f0f3444fd6da00b5cbb5112e35c32d974913be7d19aa9c3b42eafc20dd706e
+        size: 261846202
         x-checker-data:
           type: json
           url: https://api.github.com/repos/microsoft/vscode/releases/latest
           version-query: .tag_name
           timestamp-query: .published_at
           url-query: '"https://update.code.visualstudio.com/" + $version + "/linux-deb-x64/stable"'
+          release-url-query: >-
+            ($version | capture("^(?<major>[0-9]+)[.](?<minor>[0-9]+)[.][0-9]+$")) as $v
+            | "https://code.visualstudio.com/updates/v" as $prefix
+            | [.body | strings | splits("[\\s()<>]+") | select(startswith($prefix)) | split("#")[0]]
+            | unique | select(. == ["\($prefix)\($v.major)_\($v.minor)"]) | .[]
           is-main-source: true
 
       - type: extra-data
         filename: code.deb
         only-arches: [aarch64]
-        url: https://update.code.visualstudio.com/1.148.0/linux-deb-arm64/stable
-        sha256: e5615144459c865cf5689ac1cd11ed5507532c64aace93ab8eb2c185a2565f18
-        size: 266013782
+        url: https://update.code.visualstudio.com/1.150.0/linux-deb-arm64/stable
+        sha256: 1993b01db5776d0bdfa79244ff74debd0328fa37ce0f99260bc58532a74825a3
+        size: 235474198
         x-checker-data:
           type: json
           url: https://api.github.com/repos/microsoft/vscode/releases/latest
