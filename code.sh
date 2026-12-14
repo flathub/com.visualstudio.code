@@ -53,6 +53,11 @@ else
   IFS=',' read -ra SDK <<< "$FLATPAK_ENABLE_SDK_EXT"
 fi
 
+RUNTIME_BRANCH=""
+if [[ -r /app/manifest.json ]]; then
+  RUNTIME_BRANCH=$(sed -n 's/.*"runtime-version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' /app/manifest.json | head -n 1)
+fi
+
 for i in "${SDK[@]}"; do
   if [[ -d /usr/lib/sdk/$i ]]; then
     msg "Enabling SDK extension \"$i\""
@@ -62,7 +67,20 @@ for i in "${SDK[@]}"; do
       export PATH=$PATH:/usr/lib/sdk/$i/bin
     fi
   else
-    msg "Requested SDK extension \"$i\" is not installed"
+    if [[ -n "$RUNTIME_BRANCH" ]]; then
+      msg "Requested SDK extension \"$i\" is not installed for runtime branch \"$RUNTIME_BRANCH\""
+      msg "Install it for that branch with: flatpak install flathub org.freedesktop.Sdk.Extension.$i//$RUNTIME_BRANCH"
+    else
+      msg "Requested SDK extension \"$i\" is not installed"
+    fi
+    if command -v flatpak-spawn >/dev/null 2>&1; then
+      INSTALLED_BRANCHES=$(flatpak-spawn --host flatpak list --runtime --columns=ref,branch 2>/dev/null |
+        awk -F '\t' -v ext="org.freedesktop.Sdk.Extension.$i/" 'index($1, ext) == 1 || index($1, "runtime/" ext) == 1 { print $2 }' |
+        sort -u | paste -sd, -)
+      if [[ -n "$INSTALLED_BRANCHES" ]]; then
+        msg "It is installed on branch(es) $INSTALLED_BRANCHES, which do not match the app's runtime"
+      fi
+    fi
   fi
 done
 
