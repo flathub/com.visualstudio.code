@@ -15,7 +15,7 @@
   </description>
   <screenshots>
     <screenshot type="default">
-      <image>https://code.visualstudio.com/assets/docs/getstarted/userinterface/tabs-hero.png</image>
+      <image type="source" width="2376" height="1291">https://media.githubusercontent.com/media/microsoft/vscode-docs/5b62e4a3430c5190e1b59a36ebd41f717f1c2625/docs/editing/images/userinterface/tabs-hero.png</image>
       <caption>Editing TypeScript</caption>
     </screenshot>
   </screenshots>
