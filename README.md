@@ -83,11 +83,15 @@ $ ls /app/bin (bundled with this flatpak)
 
 **Getting support for additional languages, you have to install SDK extensions, e.g.**
 
+SDK extensions must match the Freedesktop SDK runtime branch used by VSCode (`26.08`). Install the matching branch explicitly:
+
 ```
-$ flatpak install flathub org.freedesktop.Sdk.Extension.dotnet
-$ flatpak install flathub org.freedesktop.Sdk.Extension.golang
-$ FLATPAK_ENABLE_SDK_EXT=dotnet,golang flatpak run com.visualstudio.code
+$ flatpak install flathub org.freedesktop.Sdk.Extension.golang//26.08
+$ flatpak install flathub org.freedesktop.Sdk.Extension.dotnet8//26.08
+$ FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 flatpak run com.visualstudio.code
 ```
+
+Check the branch with `flatpak info com.visualstudio.code | grep Runtime`. An extension installed for another branch is not mounted; reinstall it for the matching branch. For extensions without a matching branch (e.g. `node20` and `llvm21` stop at `25.08`), use a successor such as `node24//26.08` or `llvm22//26.08`. To enable every installed matching extension, use `FLATPAK_ENABLE_SDK_EXT='*'`.
 
 **Finding other SDK**
 
