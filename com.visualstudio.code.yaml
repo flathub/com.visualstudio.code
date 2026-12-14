@@ -73,6 +73,9 @@ modules:
           - ar x code.deb
           - tar xf data.tar.xz
           - mv usr/share/code vscode
+          - >-
+            sed -i 's/"desktopName"[[:space:]]*:[[:space:]]*"[^"]*"/"desktopName": "com.visualstudio.code.desktop"/'
+            vscode/resources/app/package.json
           - rm -r code.deb control.tar.* data.tar.xz debian-binary usr
       - type: file
         path: code.sh
