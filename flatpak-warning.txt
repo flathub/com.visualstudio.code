@@ -35,11 +35,16 @@ To see what's available:
   $ ls /usr/bin (shared runtime)
   $ ls /app/bin (bundled with this flatpak)
 
-To get support for additional languages or tools within the Flatpak, install SDK extensions for the same runtime branch as VSCode (26.08), e.g.
+To get support for additional languages or tools within the Flatpak, install SDK extensions for the same runtime branch as VSCode (26.08):
 
-  $ flatpak install flathub org.freedesktop.Sdk.Extension.golang//26.08
-  $ flatpak install flathub org.freedesktop.Sdk.Extension.dotnet8//26.08
+  $ flatpak install --user flathub org.freedesktop.Sdk.Extension.golang//26.08
+  $ flatpak install --user flathub org.freedesktop.Sdk.Extension.dotnet8//26.08
   $ FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 flatpak run com.visualstudio.code
+
+To enable them persistently, set the override once:
+
+  $ flatpak override --user --env=FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 com.visualstudio.code
+  $ flatpak run com.visualstudio.code
 
 An extension installed for another branch is not mounted; reinstall it for the matching branch. Check the branch with:
 
@@ -49,8 +54,8 @@ Some extensions have no branch for the current runtime; use a successor where av
 
 Similarly for shells and other tools:
 
-  $ flatpak install com.visualstudio.code.tool.fish
-  $ flatpak install com.visualstudio.code.tool.podman
+  $ flatpak install --user com.visualstudio.code.tool.fish
+  $ flatpak install --user com.visualstudio.code.tool.podman
 
 You can use
 
