@@ -8,6 +8,7 @@
   - [Execute commands in the host system.](#execute-commands-in-the-host-system)
   - [Use host shell in the integrated terminal.](#use-host-shell-in-the-integrated-terminal)
   - [Support for language extension.](#support-for-language-extension)
+- [Optional overrides](#optional-overrides)
 - [Support](#support)
 
 ## Usage
@@ -18,11 +19,11 @@ Most functionality works out of the box, though please note that flatpak runs in
 
 To execute commands on the host system, run inside the sandbox:
 
-`$ flatpak-spawn --host <COMMAND>`
+`flatpak-spawn --host <COMMAND>`
 
 or
 
-`$ host-spawn <COMMAND>`
+`host-spawn <COMMAND>`
 
 - Most users seem to report a better experience with `host-spawn`
 
@@ -76,9 +77,9 @@ Some Visual Studio extension depends on packages that might exist on your host, 
 **See available SDK:**
 
 ```
-$ flatpak run --command=sh com.visualstudio.code
-$ ls /usr/bin (shared runtime)
-$ ls /app/bin (bundled with this flatpak)
+flatpak run --command=sh com.visualstudio.code
+ls /usr/bin (shared runtime)
+ls /app/bin (bundled with this flatpak)
 ```
 
 **Getting support for additional languages, you have to install SDK extensions, e.g.**
@@ -86,16 +87,35 @@ $ ls /app/bin (bundled with this flatpak)
 SDK extensions must match the Freedesktop SDK runtime branch used by VSCode (`26.08`). Install the matching branch explicitly:
 
 ```
-$ flatpak install flathub org.freedesktop.Sdk.Extension.golang//26.08
-$ flatpak install flathub org.freedesktop.Sdk.Extension.dotnet8//26.08
-$ FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 flatpak run com.visualstudio.code
+flatpak install --user flathub org.freedesktop.Sdk.Extension.golang//26.08
+flatpak install --user flathub org.freedesktop.Sdk.Extension.dotnet8//26.08
+VSCODE_FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 flatpak run com.visualstudio.code
 ```
 
-Check the branch with `flatpak info com.visualstudio.code | grep Runtime`. An extension installed for another branch is not mounted; reinstall it for the matching branch. For extensions without a matching branch (e.g. `node20` and `llvm21` stop at `25.08`), use a successor such as `node24//26.08` or `llvm22//26.08`. To enable every installed matching extension, use `FLATPAK_ENABLE_SDK_EXT='*'`.
+To enable them persistently, set the override once:
+
+```
+flatpak override --user --env=VSCODE_FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 com.visualstudio.code
+flatpak run com.visualstudio.code
+```
+
+Remove it with `flatpak override --user --unset-env=VSCODE_FLATPAK_ENABLE_SDK_EXT com.visualstudio.code`.
+
+Check the branch with `flatpak info com.visualstudio.code | grep Runtime`. An extension installed for another branch is not mounted; reinstall it for the matching branch. For extensions without a matching branch (e.g. `node20` and `llvm21` stop at `25.08`), use a successor such as `node24//26.08` or `llvm22//26.08`. To enable every installed matching extension, use `VSCODE_FLATPAK_ENABLE_SDK_EXT='*'`.
 
 **Finding other SDK**
 
 `flatpak search <TEXT>`
+
+## Optional overrides
+
+| Override | Purpose | Example |
+| --- | --- | --- |
+| `FLATPAK_ENABLE_SDK_EXT` | Comma-separated SDK extensions to enable; `*` enables every installed matching extension. Kept for backwards compatibility. | `flatpak override --user --env=FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 com.visualstudio.code` |
+| `VSCODE_FLATPAK_ENABLE_SDK_EXT` | Alias for `FLATPAK_ENABLE_SDK_EXT`; takes precedence if both are set. | `flatpak override --user --env=VSCODE_FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 com.visualstudio.code` |
+| `VSCODE_WAYLAND_DISABLE_FRACTIONAL_SCALE` | Set to `1` to disable Wayland fractional scaling. | `flatpak override --user --env=VSCODE_WAYLAND_DISABLE_FRACTIONAL_SCALE=1 com.visualstudio.code` |
+
+Remove an override with `flatpak override --user --unset-env=<NAME> com.visualstudio.code`.
 
 ## Support
 
