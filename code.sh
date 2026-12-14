@@ -44,13 +44,15 @@ for tool_dir in /app/tools/*; do
   fi
 done
 
-if [ "$FLATPAK_ENABLE_SDK_EXT" = "*" ]; then
+# Persist with: flatpak override --user --env=VSCODE_FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 com.visualstudio.code
+SDK_EXT="${VSCODE_FLATPAK_ENABLE_SDK_EXT-$FLATPAK_ENABLE_SDK_EXT}"
+if [ "$SDK_EXT" = "*" ]; then
   SDK=()
   for d in /usr/lib/sdk/*; do
     SDK+=("${d##*/}")
   done
 else
-  IFS=',' read -ra SDK <<< "$FLATPAK_ENABLE_SDK_EXT"
+  IFS=',' read -ra SDK <<< "$SDK_EXT"
 fi
 
 RUNTIME_BRANCH=""
@@ -69,7 +71,7 @@ for i in "${SDK[@]}"; do
   else
     if [[ -n "$RUNTIME_BRANCH" ]]; then
       msg "Requested SDK extension \"$i\" is not installed for runtime branch \"$RUNTIME_BRANCH\""
-      msg "Install it for that branch with: flatpak install flathub org.freedesktop.Sdk.Extension.$i//$RUNTIME_BRANCH"
+      msg "Install it for that branch with: flatpak install --user flathub org.freedesktop.Sdk.Extension.$i//$RUNTIME_BRANCH"
     else
       msg "Requested SDK extension \"$i\" is not installed"
     fi
@@ -90,8 +92,7 @@ fi
 
 # Temporary workaround for issue #683, until Electron 44+ lands upstream:
 # https://github.com/microsoft/vscode/issues/338363
-# To enable the workaround:
-# flatpak override --user --env=VSCODE_WAYLAND_DISABLE_FRACTIONAL_SCALE=1 com.visualstudio.code
+# Enable with: flatpak override --user --env=VSCODE_WAYLAND_DISABLE_FRACTIONAL_SCALE=1 com.visualstudio.code
 EXTRA_ARGS=()
 if [[ "${VSCODE_WAYLAND_DISABLE_FRACTIONAL_SCALE:-}" == "1" ]]; then
   msg "Disabling WaylandFractionalScaleV1"
