@@ -9,6 +9,18 @@ function msg() {
   echo "flatpak-vscode: $*" >&2
 }
 
+function check_runtime() {
+  local manifest="$1" field="$2" label="$3" name="$4" ref="$5"
+  [[ -r "$manifest" && -n "$RUNTIME_BRANCH" ]] || return 0
+  local branch
+  branch=$(sed -n "s/.*\"$field\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$manifest" | head -n 1)
+  branch=${branch##*//}
+  if [[ -n "$branch" && "$branch" != "$RUNTIME_BRANCH" ]]; then
+    msg "$label \"$name\" was built for runtime \"$branch\", not \"$RUNTIME_BRANCH\"; it may be ABI-incompatible"
+    msg "Install the matching branch with: flatpak install --user flathub $ref//$RUNTIME_BRANCH"
+  fi
+}
+
 if [ ! -f ${FIRST_RUN} ]; then
   WARNING_FILE="/app/share/vscode/flatpak-warning.txt"
   touch ${FIRST_RUN}
@@ -27,7 +39,14 @@ print(os.path.relpath(site.getusersitepackages(), site.getuserbase()))
 EOFPYTHON
 )
 
+RUNTIME_BRANCH=""
+if [[ -r /app/manifest.json ]]; then
+  RUNTIME_BRANCH=$(sed -n 's/.*"runtime-version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' /app/manifest.json | head -n 1)
+fi
+
 for tool_dir in /app/tools/*; do
+  tool_name=${tool_dir##*/}
+  check_runtime "$tool_dir/manifest.json" sdk "Tool extension" "$tool_name" "com.visualstudio.code.tool.$tool_name"
   tool_bindir=$tool_dir/bin
   if [ -d "$tool_bindir" ]; then
     msg "Adding $tool_bindir to PATH"
@@ -55,13 +74,9 @@ else
   IFS=',' read -ra SDK <<< "$SDK_EXT"
 fi
 
-RUNTIME_BRANCH=""
-if [[ -r /app/manifest.json ]]; then
-  RUNTIME_BRANCH=$(sed -n 's/.*"runtime-version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' /app/manifest.json | head -n 1)
-fi
-
 for i in "${SDK[@]}"; do
   if [[ -d /usr/lib/sdk/$i ]]; then
+    check_runtime "/usr/lib/sdk/$i/manifest.json" runtime-version "SDK extension" "$i" "org.freedesktop.Sdk.Extension.$i"
     msg "Enabling SDK extension \"$i\""
     if [[ -f /usr/lib/sdk/$i/enable.sh ]]; then
       . /usr/lib/sdk/$i/enable.sh
