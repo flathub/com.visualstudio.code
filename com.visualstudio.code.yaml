@@ -142,6 +142,8 @@ modules:
     sources:
       - type: archive
         url: https://kerberos.org/dist/krb5/1.22/krb5-1.22.4.tar.gz
+        mirror-urls:
+          - https://web.mit.edu/kerberos/dist/krb5/1.22/krb5-1.22.4.tar.gz
         sha256: f5e132ab96875c4baeadaa14073ee90c10af30da69c1be931a19410fd47cd06d
         x-checker-data:
           type: html
