@@ -150,6 +150,9 @@ modules:
           url: https://kerberos.org/dist/
           version-pattern: Kerberos V5 Release ([\d.-]+) - current release
           url-template: https://kerberos.org/dist/krb5/$major.$minor/krb5-$version.tar.gz
+          mirror-url-templates:
+            - https://web.mit.edu/kerberos/dist/krb5/$major.$minor/krb5-$version.tar.gz
+          release-url-template: https://web.mit.edu/kerberos/krb5-latest/
 
       - type: file
         path: krb5.conf
