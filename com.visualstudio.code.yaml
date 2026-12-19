@@ -104,9 +104,9 @@ modules:
       - type: extra-data
         filename: code.deb
         only-arches: [x86_64]
-        url: https://update.code.visualstudio.com/1.151.0/linux-deb-x64/stable
-        sha256: 052130651145c4e2d1fb95b56af56712cdba64059d3fba89025f3feb8b08cfd4
-        size: 263091182
+        url: https://update.code.visualstudio.com/1.151.1/linux-deb-x64/stable
+        sha256: a640c30d7111d6d0bddf9e8aa3ebec9a9a541a43d2299453eb75ad77123f7d93
+        size: 263101974
         x-checker-data:
           type: json
           url: https://api.github.com/repos/microsoft/vscode/releases/latest
@@ -125,9 +125,9 @@ modules:
       - type: extra-data
         filename: code.deb
         only-arches: [aarch64]
-        url: https://update.code.visualstudio.com/1.151.0/linux-deb-arm64/stable
-        sha256: 60c4a8f639727b73e179e742841f3acb975606746a0f907fedb2c461753af607
-        size: 236761386
+        url: https://update.code.visualstudio.com/1.151.1/linux-deb-arm64/stable
+        sha256: 16d0eb1e2c41cb04c049dfb140017bc4123321b2408388ef57f3ef1f384945ee
+        size: 236808750
         x-checker-data:
           type: json
           url: https://api.github.com/repos/microsoft/vscode/releases/latest
@@ -141,10 +141,10 @@ modules:
       - install -Dm644 ../krb5.conf /app/etc/krb5.conf
     sources:
       - type: archive
-        url: https://kerberos.org/dist/krb5/1.22/krb5-1.22.4.tar.gz
+        url: https://kerberos.org/dist/krb5/1.22/krb5-1.22.5.tar.gz
         mirror-urls:
-          - https://web.mit.edu/kerberos/dist/krb5/1.22/krb5-1.22.4.tar.gz
-        sha256: f5e132ab96875c4baeadaa14073ee90c10af30da69c1be931a19410fd47cd06d
+          - https://web.mit.edu/kerberos/dist/krb5/1.22/krb5-1.22.5.tar.gz
+        sha256: b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d
         x-checker-data:
           type: html
           url: https://kerberos.org/dist/
