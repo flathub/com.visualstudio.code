@@ -4,23 +4,30 @@
   <metadata_license>MIT</metadata_license>
   <project_license>LicenseRef-proprietary=https://code.visualstudio.com/license</project_license>
   <name>Visual Studio Code</name>
+  <name xml:lang="uz">Visual Studio Code</name>
   <name xml:lang="fa">ویژوال استودیو کد</name>
   <developer_name>Microsoft Corporation</developer_name>
+  <developer_name xml:lang="uz">Microsoft korporatsiyasi</developer_name>
   <developer_name xml:lang="fa">شرکت مایکروسافت</developer_name>
   <url type="homepage">https://code.visualstudio.com</url>
   <url type="help">https://github.com/flathub/com.visualstudio.code?tab=readme-ov-file#usage</url>
   <summary>Code editing. Redefined.</summary>
+  <summary xml:lang="uz">Kodni tahrirlaş. Yangiça yondaşuv.</summary>
   <summary xml:lang="fa">ویرایش کردن کد. بازتعریف شده.</summary>
   <description>
     <p>**NOTE: This is the proprietary Microsoft build of Visual Studio Code, packaged into a Flatpak. This repackaging is not supported by Microsoft.**</p>
+    <p xml:lang="uz">**EʼTIBORGA OLING: Bu Microsoft kompaniyasining Visual Studio Code dasturining xususiy (proprietary) yiğilmasi bölib, Flatpak formatiga qadoqlangan. Uşbu qayta qadoqlangan versiya Microsoft tomonidan rasman qöllab-quvvatlanmaydi.**</p>
     <p xml:lang="fa">**هشدار: ساخت غیرآزاد مایکروسافت از ویژوال استودیو کد که در قالب فلت‌پک بسته‌بندی شده. این بسته‌بندی دوباره از سوی مایکروسافت پشتیبانی نمی‌شود.**</p>
     <p>Visual Studio Code is a new choice of tool that combines the simplicity of a code editor with what developers need for the core edit-build-debug cycle.</p>
+    <p xml:lang="uz">Visual Studio Code — oddiy va qulay kod muharriri. U dasturçilarga kodni yoziş, yiğiş va xatolarini tuzatiş (debug) uçun kerak böladigan barça asosiy vositalarni bitta joyda taqdim etadi.</p>
     <p>IMPORTANT: To use certain features in this flatpacked version (like the integrated terminal), please read the linked documentation.</p>
+    <p xml:lang="uz">MUHIM: Flatpak versiyasining ayrim funksiyalaridan (masalan, içki terminaldan) foydalaniş uçun ilova qilingan dokumentatsiya bilan tanishib çiqing.</p>
   </description>
   <screenshots>
     <screenshot type="default">
       <image type="source" width="2376" height="1291">https://media.githubusercontent.com/media/microsoft/vscode-docs/5b62e4a3430c5190e1b59a36ebd41f717f1c2625/docs/editing/images/userinterface/tabs-hero.png</image>
       <caption>Editing TypeScript</caption>
+      <caption xml:lang="uz">TypeScript kodini tahrirlaş</caption>
       <caption xml:lang="fa">ویراستن تایپ‌اسکریپت</caption>
     </screenshot>
   </screenshots>
