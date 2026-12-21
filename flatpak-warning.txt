@@ -39,18 +39,18 @@ To get support for additional languages or tools within the Flatpak, install SDK
 
   $ flatpak install --user flathub org.freedesktop.Sdk.Extension.golang//26.08
   $ flatpak install --user flathub org.freedesktop.Sdk.Extension.dotnet8//26.08
-  $ FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 flatpak run com.visualstudio.code
+  $ VSCODE_FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 flatpak run com.visualstudio.code
 
 To enable them persistently, set the override once:
 
-  $ flatpak override --user --env=FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 com.visualstudio.code
+  $ flatpak override --user --env=VSCODE_FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 com.visualstudio.code
   $ flatpak run com.visualstudio.code
 
 An extension installed for another branch is not mounted; reinstall it for the matching branch. Check the branch with:
 
   $ flatpak info com.visualstudio.code | grep Runtime
 
-Some extensions have no branch for the current runtime; use a successor where available (e.g. node24 instead of node20). To enable every installed matching extension, use FLATPAK_ENABLE_SDK_EXT='*'.
+Some extensions have no branch for the current runtime; use a successor where available (e.g. node24//26.08 instead of node20). To enable every installed matching extension, use VSCODE_FLATPAK_ENABLE_SDK_EXT='*'.
 
 Similarly for other tools:
 

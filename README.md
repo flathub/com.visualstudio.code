@@ -130,6 +130,18 @@ flatpak override --user \
   com.visualstudio.code
 ```
 
+For PKINIT with an enterprise CA, include the host CA bundle in that config (custom configs replace `/app/etc/krb5.conf`):
+
+```
+# Keep bundled defaults
+include /app/etc/krb5.conf
+
+[libdefaults]
+    pkinit_anchors = FILE:/run/host/etc/ssl/certs/ca-certificates.crt
+```
+
+On Fedora, use `/run/host/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem`. For least privilege, point at a PEM file with only the KDC's issuing CA.
+
 Exposing the KCM socket gives the sandbox access to your Kerberos tickets; disable it with `flatpak override --user --nofilesystem=/run/.heim_org.h5l.kcm-socket com.visualstudio.code`.
 
 ## Optional overrides
