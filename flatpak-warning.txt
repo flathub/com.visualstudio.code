@@ -62,3 +62,13 @@ You can use
   $ flatpak search <TEXT>
 
 to find others.
+
+Kerberos: when the host has /run/.heim_org.h5l.kcm-socket, the KCM
+credential cache is selected automatically; otherwise a private sandbox
+FILE cache is used. An explicit KRB5CCNAME override takes precedence.
+To reuse a host FILE cache, run:
+
+  $ flatpak override --user --filesystem=<path> --env=KRB5CCNAME=FILE:<path> com.visualstudio.code
+
+Exposing the KCM socket lets sandboxed processes use your Kerberos
+credentials and tickets.
