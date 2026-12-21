@@ -52,10 +52,9 @@ An extension installed for another branch is not mounted; reinstall it for the m
 
 Some extensions have no branch for the current runtime; use a successor where available (e.g. node24 instead of node20). To enable every installed matching extension, use FLATPAK_ENABLE_SDK_EXT='*'.
 
-Similarly for shells and other tools:
+Similarly for other tools:
 
-  $ flatpak install --user com.visualstudio.code.tool.fish
-  $ flatpak install --user com.visualstudio.code.tool.podman
+  $ flatpak install --user flathub com.visualstudio.code.tool.podman//26.08
 
 You can use
 
