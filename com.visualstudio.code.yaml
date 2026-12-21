@@ -19,6 +19,7 @@ finish-args:
   - --allow=devel
   - --filesystem=host
   - --filesystem=xdg-run/app/com.discordapp.Discord:create
+  - --filesystem=/run/.heim_org.h5l.kcm-socket
   - --env=NPM_CONFIG_GLOBALCONFIG=/app/etc/npmrc
   - --env=LD_LIBRARY_PATH=/app/lib
   # required to fix cursor scaling on wayland

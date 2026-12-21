@@ -114,6 +114,16 @@ if [[ "${VSCODE_WAYLAND_DISABLE_FRACTIONAL_SCALE:-}" == "1" ]]; then
   EXTRA_ARGS+=("--disable-features=WaylandFractionalScaleV1")
 fi
 
+# Use the host KCM credential cache when its socket is exposed; otherwise leave
+# KRB5CCNAME unset so krb5 uses its default FILE cache. Explicit values are kept.
+if [[ -z "${KRB5CCNAME:-}" ]]; then
+  if [[ -S /run/.heim_org.h5l.kcm-socket ]]; then
+    export KRB5CCNAME=KCM:
+  else
+    unset KRB5CCNAME
+  fi
+fi
+
 exec env ELECTRON_RUN_AS_NODE=1 PATH="${PATH}:${XDG_DATA_HOME}/node_modules/bin" \
   /app/bin/zypak-wrapper.sh /app/extra/vscode/code /app/extra/vscode/resources/app/out/cli.js \
   --extensions-dir="${XDG_DATA_HOME}/vscode/extensions" \

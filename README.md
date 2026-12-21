@@ -8,6 +8,7 @@
   - [Execute commands in the host system.](#execute-commands-in-the-host-system)
   - [Use host shell in the integrated terminal.](#use-host-shell-in-the-integrated-terminal)
   - [Support for language extension.](#support-for-language-extension)
+  - [Kerberos credentials.](#kerberos-credentials)
 - [Optional overrides](#optional-overrides)
 - [Support](#support)
 
@@ -107,6 +108,30 @@ Check the branch with `flatpak info com.visualstudio.code | grep Runtime`. An ex
 
 `flatpak search <TEXT>`
 
+### Kerberos credentials.
+
+This Flatpak bundles MIT krb5 and uses `/app/etc/krb5.conf`. It uses the host KCM cache when available; otherwise krb5 uses a private FILE cache inside the sandbox.
+
+To reuse a host FILE cache, expose it and set `KRB5CCNAME` (the file must exist before VS Code starts):
+
+```
+flatpak override --user \
+  --filesystem=/tmp/krb5cc_$(id -u) \
+  --env=KRB5CCNAME=FILE:/tmp/krb5cc_$(id -u) \
+  com.visualstudio.code
+```
+
+To use a custom realm or PKINIT CA configuration, expose a custom `krb5.conf` and set `KRB5_CONFIG`:
+
+```
+flatpak override --user \
+  --filesystem="$HOME/.config/krb5.conf:ro" \
+  --env=KRB5_CONFIG="$HOME/.config/krb5.conf" \
+  com.visualstudio.code
+```
+
+Exposing the KCM socket gives the sandbox access to your Kerberos tickets; disable it with `flatpak override --user --nofilesystem=/run/.heim_org.h5l.kcm-socket com.visualstudio.code`.
+
 ## Optional overrides
 
 | Override | Purpose | Example |
@@ -114,6 +139,7 @@ Check the branch with `flatpak info com.visualstudio.code | grep Runtime`. An ex
 | `FLATPAK_ENABLE_SDK_EXT` | Comma-separated SDK extensions to enable; `*` enables every installed matching extension. Kept for backwards compatibility. | `flatpak override --user --env=FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 com.visualstudio.code` |
 | `VSCODE_FLATPAK_ENABLE_SDK_EXT` | Alias for `FLATPAK_ENABLE_SDK_EXT`; takes precedence if both are set. | `flatpak override --user --env=VSCODE_FLATPAK_ENABLE_SDK_EXT=golang,dotnet8 com.visualstudio.code` |
 | `VSCODE_WAYLAND_DISABLE_FRACTIONAL_SCALE` | Set to `1` to disable Wayland fractional scaling. | `flatpak override --user --env=VSCODE_WAYLAND_DISABLE_FRACTIONAL_SCALE=1 com.visualstudio.code` |
+| `KRB5CCNAME` | Kerberos credential cache name; for a host FILE cache, also expose its path with `--filesystem`. See [Kerberos credentials](#kerberos-credentials). | `flatpak override --user --env=KRB5CCNAME=FILE:/tmp/krb5cc_$(id -u) com.visualstudio.code` |
 
 Remove an override with `flatpak override --user --unset-env=<NAME> com.visualstudio.code`.
 
