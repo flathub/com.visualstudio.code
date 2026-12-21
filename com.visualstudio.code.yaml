@@ -43,6 +43,10 @@ cleanup:
   - /include
   - /lib/pkgconfig
   - /share/gtk-doc
+  - /sbin
+  - /share/man
+  - /share/examples
+  - /var
   - '*.la'
 modules:
   - name: vscode
@@ -84,7 +88,7 @@ modules:
             sed -i 's/"desktopName"[[:space:]]*:[[:space:]]*"[^"]*"/"desktopName":
             "com.visualstudio.code.desktop"/'
             vscode/resources/app/package.json
-          - rm -rf -- code.deb control.tar.* data.tar.xz debian-binary usr
+          - rm -rf -- code.deb control.tar.* data.tar.xz debian-binary usr _gpgorigin
       - type: file
         path: code.sh
       - type: file
