@@ -8,7 +8,7 @@ command: code
 tags: [proprietary]
 separate-locales: false
 finish-args:
-  - --require-version=0.10.3
+  - --require-version=1.0.0
   - --share=network
   - --share=ipc
   - --socket=wayland
@@ -59,6 +59,10 @@ modules:
       - install -Dm644 com.visualstudio.code-workspace.xml -t /app/share/mime/packages
       - install -Dm644 npmrc -t /app/etc
       - install -Dm644 flatpak-warning.txt -t /app/share/vscode
+      - install -d /app/share/licenses/com.visualstudio.code/vscode
+      - ln -s /app/extra/vscode/resources/app/LICENSE.rtf /app/share/licenses/com.visualstudio.code/vscode/LICENSE.rtf
+      - ln -s /app/extra/vscode/resources/app/ThirdPartyNotices.txt /app/share/licenses/com.visualstudio.code/vscode/ThirdPartyNotices.txt
+      - ln -s /app/extra/vscode/LICENSES.chromium.html /app/share/licenses/com.visualstudio.code/vscode/LICENSES.chromium.html
       - install -D apply_extra -t /app/bin
       - cp /usr/bin/ar /app/bin
       - ARCH_TRIPLE=$(gcc --print-multiarch) && cp /usr/lib/${ARCH_TRIPLE}/libbfd-*.so
@@ -140,6 +144,7 @@ modules:
     subdir: src
     post-install:
       - install -Dm644 ../krb5.conf /app/etc/krb5.conf
+      - install -Dm644 ../NOTICE /app/share/licenses/com.visualstudio.code/kerberos/NOTICE
     sources:
       - type: archive
         url: https://kerberos.org/dist/krb5/1.22/krb5-1.22.5.tar.gz
@@ -188,3 +193,13 @@ modules:
           timestamp-query: .published_at
           url-query: '"https://github.com/1player/host-spawn/releases/download/" +
             $version + "/host-spawn-aarch64"'
+
+      - type: file
+        url: https://raw.githubusercontent.com/1player/host-spawn/v1.6.2/LICENSE
+        sha256: dbef2ff1c462128500e7c44ae794de6f98f3efb6f6d213dffb0621a0a68c0de1
+        dest-filename: LICENSE
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/1player/host-spawn/releases/latest
+          version-query: .tag_name
+          url-query: '"https://raw.githubusercontent.com/1player/host-spawn/" + $version + "/LICENSE"'
