@@ -21,9 +21,9 @@ function check_runtime() {
   fi
 }
 
-if [ ! -f ${FIRST_RUN} ]; then
+if [ ! -f "${FIRST_RUN}" ]; then
   WARNING_FILE="/app/share/vscode/flatpak-warning.txt"
-  touch ${FIRST_RUN}
+  touch "${FIRST_RUN}"
 fi
 
 # Discord Rich Presence: expose Discord's IPC sockets at the path extensions expect.
@@ -79,7 +79,8 @@ for i in "${SDK[@]}"; do
     check_runtime "/usr/lib/sdk/$i/manifest.json" runtime-version "SDK extension" "$i" "org.freedesktop.Sdk.Extension.$i"
     msg "Enabling SDK extension \"$i\""
     if [[ -f /usr/lib/sdk/$i/enable.sh ]]; then
-      . /usr/lib/sdk/$i/enable.sh
+      # shellcheck source=/dev/null
+      . /usr/lib/sdk/"$i"/enable.sh
     else
       export PATH=$PATH:/usr/lib/sdk/$i/bin
     fi
