@@ -28,8 +28,10 @@ fi
 
 # Discord Rich Presence: expose Discord's IPC sockets at the path extensions expect.
 for i in {0..9}; do
-  test -S "$XDG_RUNTIME_DIR/discord-ipc-$i" ||
-    ln -sf "app/com.discordapp.Discord/discord-ipc-$i" "$XDG_RUNTIME_DIR/discord-ipc-$i"
+  if [ ! -S "$XDG_RUNTIME_DIR/discord-ipc-$i" ]; then
+    ln -sfn -- "app/com.discordapp.Discord/discord-ipc-$i" "$XDG_RUNTIME_DIR/discord-ipc-$i" ||
+      msg "Could not link Discord IPC socket $i"
+  fi
 done
 
 PYTHON_SITEDIR=$(python3 <<EOFPYTHON
@@ -71,7 +73,18 @@ if [ "$SDK_EXT" = "*" ]; then
     SDK+=("${d##*/}")
   done
 else
-  IFS=',' read -ra SDK <<< "$SDK_EXT"
+  SDK=()
+  IFS=',' read -ra sdk_entries <<< "$SDK_EXT"
+  for sdk_entry in "${sdk_entries[@]}"; do
+    sdk_entry="${sdk_entry#"${sdk_entry%%[![:space:]]*}"}"
+    sdk_entry="${sdk_entry%"${sdk_entry##*[![:space:]]}"}"
+    [[ -z "$sdk_entry" ]] && continue
+    if [[ ! "$sdk_entry" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ || "$sdk_entry" == *..* ]]; then
+      msg "Ignoring invalid SDK extension name \"$sdk_entry\""
+      continue
+    fi
+    SDK+=("$sdk_entry")
+  done
 fi
 
 for i in "${SDK[@]}"; do
@@ -103,7 +116,8 @@ for i in "${SDK[@]}"; do
 done
 
 if [ ! -e /etc/shells ] && [ -e /var/run/host/etc/shells ]; then
-  ln -s /var/run/host/etc/shells /etc/shells
+  ln -sfn -- /var/run/host/etc/shells /etc/shells ||
+    msg "Could not link /etc/shells to /var/run/host/etc/shells"
 fi
 
 # Temporary workaround for issue #683, until Electron 44+ lands upstream:
@@ -124,6 +138,11 @@ if [[ -z "${KRB5CCNAME:-}" ]]; then
     unset KRB5CCNAME
   fi
 fi
+
+export NPM_CONFIG_CACHE="${XDG_CACHE_HOME}/npm"
+export NPM_CONFIG_USERCONFIG="${XDG_CONFIG_HOME}/npmrc"
+export NPM_CONFIG_PREFIX="${XDG_DATA_HOME}/node_modules"
+export NPM_CONFIG_INIT_MODULE="${XDG_CONFIG_HOME}/npm-init.js"
 
 exec env ELECTRON_RUN_AS_NODE=1 PATH="${PATH}:${XDG_DATA_HOME}/node_modules/bin" \
   /app/bin/zypak-wrapper.sh /app/extra/vscode/code /app/extra/vscode/resources/app/out/cli.js \

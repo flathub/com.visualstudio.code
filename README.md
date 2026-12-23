@@ -1,6 +1,6 @@
 # Visual Studio Code Flatpak<!-- omit in toc -->
 
-🚨 Warning: This is an unofficial Flatpak build of Visual Studio Code, generated from the official Microsoft-built .deb packages [here](https://github.com/flathub/com.visualstudio.code/blob/master/com.visualstudio.code.yaml#L103).
+🚨 Warning: This is an unofficial Flatpak build of Visual Studio Code, generated from the official Microsoft-built .deb packages [here](https://github.com/flathub/com.visualstudio.code/blob/master/com.visualstudio.code.yaml).
 
 ## Table of Contents<!-- omit in toc -->
 
@@ -69,11 +69,11 @@ And make sure that you have the following lines there:
 ```
 
 - You can change **bash** to any terminal you are using: zsh, fish, sh.
-- `overrideName` allows for the 'name' (or whatever you set it to) of the shell you're using to appear (e.g. normally zsh, fish, sh).
+- `overrideName: true` makes the terminal title use the static profile name (the key under `terminal.integrated.profiles.linux`, e.g. `bash`) instead of VS Code's dynamic terminal title. Remove it or set it to `false` to keep the dynamic title; it does not detect the shell executable in `args`.
 
 ### Support for language extension.
 
-Some Visual Studio extension depends on packages that might exist on your host, but they are not accessible thought Flatpak. Like support to programming languages: gcc, python, etc..
+Some Visual Studio Code extensions depend on packages or toolchains not included in the Flatpak. The runtime already provides common tools such as `gcc` and `python3` in `/usr/bin`; for additional language support, install the matching SDK extension.
 
 **See available SDK:**
 
@@ -102,7 +102,7 @@ flatpak run com.visualstudio.code
 
 Remove it with `flatpak override --user --unset-env=VSCODE_FLATPAK_ENABLE_SDK_EXT com.visualstudio.code`.
 
-Check the branch with `flatpak info com.visualstudio.code | grep Runtime`. An extension installed for another branch is not mounted; reinstall it for the matching branch. For extensions without a matching branch (e.g. `node20` and `llvm21` stop at `25.08`), use a successor such as `node24//26.08` or `llvm22//26.08`. To enable every installed matching extension, use `VSCODE_FLATPAK_ENABLE_SDK_EXT='*'`.
+Check the branch with `flatpak info --show-runtime com.visualstudio.code//stable`. An extension installed for another branch is not mounted; reinstall it for the matching branch. For extensions without a matching branch (e.g. `node20` and `llvm21` stop at `25.08`), use a successor such as `node24//26.08` or `llvm22//26.08`. To enable every installed matching extension, use `VSCODE_FLATPAK_ENABLE_SDK_EXT='*'`.
 
 **Finding other SDK**
 
