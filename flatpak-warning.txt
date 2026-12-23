@@ -48,7 +48,7 @@ To enable them persistently, set the override once:
 
 An extension installed for another branch is not mounted; reinstall it for the matching branch. Check the branch with:
 
-  $ flatpak info com.visualstudio.code | grep Runtime
+  $ flatpak info --show-runtime com.visualstudio.code//stable
 
 Some extensions have no branch for the current runtime; use a successor where available (e.g. node24//26.08 instead of node20). To enable every installed matching extension, use VSCODE_FLATPAK_ENABLE_SDK_EXT='*'.
 
