@@ -8,7 +8,7 @@ Type=Application
 StartupNotify=false
 StartupWMClass=com.visualstudio.code
 Categories=TextEditor;Development;IDE;
-MimeType=text/plain;inode/directory;application/x-code-workspace;
+MimeType=application/x-code-workspace;
 Actions=new-empty-window;
 Keywords=vscode;
 
