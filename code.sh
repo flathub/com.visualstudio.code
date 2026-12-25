@@ -145,6 +145,7 @@ export NPM_CONFIG_PREFIX="${XDG_DATA_HOME}/node_modules"
 export NPM_CONFIG_INIT_MODULE="${XDG_CONFIG_HOME}/npm-init.js"
 
 exec env ELECTRON_RUN_AS_NODE=1 PATH="${PATH}:${XDG_DATA_HOME}/node_modules/bin" \
+  TMPDIR="$XDG_RUNTIME_DIR/app/${FLATPAK_ID:-com.visualstudio.code}" \
   /app/bin/zypak-wrapper.sh /app/extra/vscode/code /app/extra/vscode/resources/app/out/cli.js \
   --extensions-dir="${XDG_DATA_HOME}/vscode/extensions" \
   "${EXTRA_ARGS[@]}" "$@" "${WARNING_FILE}"
